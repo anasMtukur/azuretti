@@ -17,8 +17,8 @@ import type { NextRequest } from "next/server";
  * ============================================================
  */
 const ROLE_ROUTES: Record<string, string[]> = {
-  system_admin:      ["/admin/dashboard", "/admin/users", "/admin/warehouse", "/admin/demands", "/admin/shipments", "/admin/commodities", "/admin/commodity-prices", "/admin/contacts", "/admin/news", "/admin/finance", "/admin/reports"],
-  warehouse_manager: ["/admin/dashboard", "/admin/warehouse", "/admin/demands", "/admin/shipments", "/admin/reports"],
+  system_admin:      ["/admin/dashboard", "/admin/users", "/admin/warehouse", "/admin/demands", "/admin/quotes", "/admin/shipments", "/admin/commodities", "/admin/commodity-prices", "/admin/contacts", "/admin/news", "/admin/finance", "/admin/reports"],
+  warehouse_manager: ["/admin/dashboard", "/admin/warehouse", "/admin/demands", "/admin/quotes", "/admin/shipments", "/admin/reports"],
   content_manager:   ["/admin/commodities", "/admin/commodity-prices", "/admin/contacts", "/admin/news"],
   finance_manager:   ["/admin/finance", "/admin/reports"],
 };
@@ -56,7 +56,7 @@ export default withAuth(
         const allowed = ROLE_ROUTES[adminRole];
         const isAllowed = allowed.some((route) => pathname.startsWith(route));
         if (!isAllowed) {
-          return NextResponse.redirect(new URL(allowed[0], req.url));
+          return NextResponse.redirect(new URL(`${allowed[0]}?error=unauthorized`, req.url));
         }
       }
       // No adminRole set = legacy/super admin, allow everything
