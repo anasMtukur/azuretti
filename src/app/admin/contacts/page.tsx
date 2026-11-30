@@ -11,13 +11,12 @@ const db = getDb();
 
 export const metadata = { title: "Contacts – Admin" };
 
-const ROLES = ["all", "admin", "exporter", "buyer", "investor", "farmer"] as const;
+const ROLES = ["all", "admin", "exporter", "buyer", "farmer"] as const;
 
 const roleColors: Record<string, string> = {
   admin:    "bg-purple-100 text-purple-700",
   exporter: "bg-primary-100 text-primary-700",
   buyer:    "bg-blue-100 text-blue-700",
-  investor: "bg-amber-100 text-amber-700",
   farmer:   "bg-green-100 text-green-700",
 };
 
@@ -113,7 +112,7 @@ export default async function AdminContactsPage({ searchParams }: Props) {
                   : "bg-white text-neutral-600 border-border hover:border-neutral-300"
               }`}
             >
-              {r}
+              { r == 'farmer' ? 'Farmer / Supplier' : r }
             </Link>
           ))}
         </div>
