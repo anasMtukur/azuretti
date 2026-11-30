@@ -51,7 +51,7 @@ export default function OnboardingForm({
         : "We need these details for KYC and NEPC compliance.",
     },
     2: {
-      title:    isBuyer ? "What are you looking to source?" : "What do you export?",
+      title:    isBuyer ? "What are you looking to source?" : "What do you export or supply?",
       subtitle: isBuyer
         ? "Select 1-3 commodities you're most interested in. We'll show live stock on your dashboard."
         : "Select 1-3 commodities you produce or plan to export through Azuretti.",
