@@ -140,7 +140,7 @@ export default async function NewsArticlePage({ params }: Props) {
     <div className="min-h-screen bg-white">
       {/* ── Cover image ─────────────────────────────────── */}
       {item.imageUrl && (
-        <div className="h-72 sm:h-96 overflow-hidden bg-neutral-100">
+        <div className="h-72 sm:h-96 overflow-hidden bg-neutral-100 mt-16">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={item.imageUrl}
