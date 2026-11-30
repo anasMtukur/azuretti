@@ -34,7 +34,14 @@ const navLinks = [
   },
   { label: "Compliance",  href: "/compliance" },
   { label: "Training",    href: "/training" },
-  { label: "News",        href: "/news" },
+  {
+    label: "News",
+    href:  "/news",
+    children: [
+      { label: "News",  href: "/news" },
+      { label: "Gallery",     href: "/gallery" },
+    ],
+  },
   { label: "Contact",     href: "/contact" },
 ];
 

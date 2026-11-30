@@ -843,6 +843,38 @@ export const passwordResetTokens = pgTable(
   })
 );
 
+export const galleries = pgTable("galleries", {
+  id:          uuid("id").primaryKey().defaultRandom(),
+  title:       text("title").notNull(),
+  slug:        text("slug").notNull().unique(),
+  description: text("description"),
+  isPublished: boolean("is_published").default(false).notNull(),
+  createdAt:   timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
+  updatedAt:   timestamp("updated_at", { mode: "date" }).defaultNow().notNull(),
+});
+
+export const galleryImages = pgTable(
+  "gallery_images",
+  {
+    id:        uuid("id").primaryKey().defaultRandom(),
+    galleryId: uuid("gallery_id").notNull().references(() => galleries.id, { onDelete: "cascade" }),
+    url:       text("url").notNull(),
+    sortOrder: integer("sort_order").default(0).notNull(),
+    createdAt: timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
+  },
+  (t) => ({
+    galleryIdx: index("gi_gallery_idx").on(t.galleryId),
+  })
+);
+
+export const galleriesRelations = relations(galleries, ({ many }) => ({
+  images: many(galleryImages),
+}));
+
+export const galleryImagesRelations = relations(galleryImages, ({ one }) => ({
+  gallery: one(galleries, { fields: [galleryImages.galleryId], references: [galleries.id] }),
+}));
+
 // ── Type exports ───────────────────────────────────────────────────────────
 export type User                  = typeof users.$inferSelect;
 export type NewUser               = typeof users.$inferInsert;
@@ -863,4 +895,6 @@ export type Payment               = typeof payments.$inferSelect;
 export type ShipmentDocument      = typeof shipmentDocuments.$inferSelect;
 export type ReceiptItemDocument   = typeof receiptItemDocuments.$inferSelect;
 export type ShipmentStatusEvent   = typeof shipmentStatusEvents.$inferSelect;
-export type PasswordResetToken = typeof passwordResetTokens.$inferSelect;
+export type PasswordResetToken    = typeof passwordResetTokens.$inferSelect;
+export type Gallery               = typeof galleries.$inferSelect;
+export type GalleryImage          = typeof galleryImages.$inferSelect;

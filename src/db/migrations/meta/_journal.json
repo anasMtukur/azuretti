@@ -43,6 +43,13 @@
       "when": 1789031944214,
       "tag": "0005_watery_namora",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796054101158,
+      "tag": "0006_gray_violations",
+      "breakpoints": true
     }
   ]
 }

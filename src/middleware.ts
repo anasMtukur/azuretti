@@ -17,9 +17,9 @@ import type { NextRequest } from "next/server";
  * ============================================================
  */
 const ROLE_ROUTES: Record<string, string[]> = {
-  system_admin:      ["/admin/dashboard", "/admin/users", "/admin/warehouse", "/admin/demands", "/admin/quotes", "/admin/shipments", "/admin/commodities", "/admin/commodity-prices", "/admin/contacts", "/admin/news", "/admin/finance", "/admin/reports"],
+  system_admin:      ["/admin/dashboard", "/admin/users", "/admin/warehouse", "/admin/demands", "/admin/quotes", "/admin/shipments", "/admin/commodities", "/admin/commodity-prices", "/admin/contacts", "/admin/news", "/admin/finance", "/admin/reports", "/admin/gallery"],
   warehouse_manager: ["/admin/dashboard", "/admin/warehouse", "/admin/demands", "/admin/quotes", "/admin/shipments", "/admin/reports"],
-  content_manager:   ["/admin/commodities", "/admin/commodity-prices", "/admin/contacts", "/admin/news"],
+  content_manager:   ["/admin/commodities", "/admin/commodity-prices", "/admin/contacts", "/admin/news", "/admin/gallery"],
   finance_manager:   ["/admin/finance", "/admin/reports"],
 };
 

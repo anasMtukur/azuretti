@@ -7,6 +7,7 @@ import {
   LayoutDashboard, Users, Package, Ship, Warehouse,
   ChevronLeft, LogOut, BarChart3, MessageSquare,
   Newspaper, ClipboardList, DollarSign, TrendingUp,
+  Images,
 } from "lucide-react";
 import { signOut } from "next-auth/react";
 import { cn, initials } from "@/lib/utils";
@@ -91,6 +92,12 @@ const navItems: NavItem[] = [
     href: "/admin/news",
     icon: Newspaper,
     label: "News & Events",
+    allowedRoles: ["system_admin", "content_manager"],
+  },
+  {
+    href: "/admin/gallery",
+    icon: Images,
+    label: "Gallery",
     allowedRoles: ["system_admin", "content_manager"],
   },
   {
