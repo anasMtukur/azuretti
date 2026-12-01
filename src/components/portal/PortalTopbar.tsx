@@ -4,6 +4,7 @@ import { Bell, Search, Menu } from "lucide-react";
 import { initials } from "@/lib/utils";
 import { theme } from "@/config/theme";
 import type { UserRole } from "@/lib/auth/types";
+import Link from "next/link";
 
 interface PortalTopbarProps {
   user: { name: string | null; email: string; role: UserRole };
@@ -56,13 +57,20 @@ export function PortalTopbar({ user }: PortalTopbarProps) {
         </button>
 
         {/* Avatar */}
-        <div
-          className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold cursor-pointer"
-          style={{ background: accent }}
-          title={user.name ?? user.email}
+        <Link
+          href="/portal/profile"
+          aria-label="Your profile"
+          title="Your profile"
+          className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          {initials(user.name ?? user.email)}
-        </div>
+          <div
+            className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold cursor-pointer"
+            style={{ background: accent }}
+            title={user.name ?? user.email}
+          >
+            {initials(user.name ?? user.email)}
+          </div>
+        </Link>
       </div>
     </header>
   );
