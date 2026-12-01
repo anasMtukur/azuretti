@@ -8,6 +8,7 @@ import {
   Bell, Settings, ChevronLeft,
   BarChart3, Users, LogOut,
   DollarSign, ClipboardList,
+  PackagePlus,
 } from "lucide-react";
 import { signOut } from "next-auth/react";
 import { cn, initials } from "@/lib/utils";
@@ -25,8 +26,9 @@ function getNavItems(role: UserRole) {
       { href: "/portal/exporter/dashboard",    icon: LayoutDashboard, label: "Dashboard" },
       { href: "/portal/exporter/warehouse",    icon: Warehouse,       label: "My Warehouse" },
       { href: "/portal/exporter/sales",        icon: DollarSign,      label: "My Sales & Payments" },
-      { href: "/portal/exporter/reports",    icon: BarChart3,        label: "Reports & Audit" },
+      { href: "/portal/exporter/reports",      icon: BarChart3,       label: "Reports & Audit" },
       { href: "/portal/exporter/shipments",    icon: Ship,            label: "My Shipments" },
+      { href: "/portal/exporter/intake",       icon: PackagePlus,     label: "Supply Requests" },
       /* { href: "/portal/exporter/offers",       icon: Package,         label: "Supply Offers" },
       { href: "/portal/exporter/documents",    icon: FileText,        label: "Documents" },
       { href: "/portal/exporter/notifications",icon: Bell,            label: "Notifications" },

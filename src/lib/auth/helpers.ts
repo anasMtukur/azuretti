@@ -66,3 +66,21 @@ export async function verifyPassword(
   const bcrypt = await import("bcryptjs");
   return bcrypt.compare(password, hash);
 }
+
+/** Requester side: farmers and exporters. */
+export async function requireRequester() {
+  await requireRole(["exporter", "farmer"]);
+  const session = await getSession();
+  return session!.user;                       // ← ADJUST if getSession shape differs
+}
+
+/** Reviewer side: warehouse managers, or legacy admins with no sub-role. */
+export async function requireWarehouseAdmin() {
+  await requireRole(["admin"]);
+  const session = await getSession();
+  const user = session!.user;
+  if (user.adminRole && user.adminRole !== "warehouse_manager") {
+    throw new Response("Forbidden", { status: 403 });
+  }
+  return user;
+}

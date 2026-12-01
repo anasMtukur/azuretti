@@ -15,6 +15,7 @@ import type { UserRole, AdminRole } from "@/lib/auth/types";
 
 interface AdminSidebarProps {
   user: { name: string | null; email: string; role: UserRole; adminRole?: AdminRole | null };
+  pendingIntakeCount?: number;
 }
 
 type NavItem = {
@@ -50,6 +51,7 @@ const navItems: NavItem[] = [
     label: "Warehouse",
     allowedRoles: ["system_admin", "warehouse_manager"],
     children: [
+      { href: "/admin/warehouse/intake",   label: "Intake Requests" },
       { href: "/admin/warehouse/receipts", label: "Receipts" },
       { href: "/admin/warehouse/stock",    label: "Stock Overview" },
     ],
@@ -117,7 +119,7 @@ const ROLE_LABELS: Record<AdminRole, string> = {
   finance_manager:   "Finance Manager",
 };
 
-export function AdminSidebar({ user }: AdminSidebarProps) {
+export function AdminSidebar({ user, pendingIntakeCount }: AdminSidebarProps) {
   const pathname  = usePathname();
   const [collapsed, setCollapsed] = useState(false);
 
@@ -188,6 +190,11 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
               >
                 <Icon className="h-4 w-4 shrink-0" />
                 {!collapsed && <span className="truncate">{item.label}</span>}
+                {!collapsed && item.href === "/admin/warehouse" && pendingIntakeCount && pendingIntakeCount > 0 && (
+                  <span className="ml-auto text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-amber-500 text-white">
+                    {pendingIntakeCount}
+                  </span>
+                )}
               </Link>
 
               {!collapsed && hasChildren && active && (

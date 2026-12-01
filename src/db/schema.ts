@@ -875,6 +875,64 @@ export const galleryImagesRelations = relations(galleryImages, ({ one }) => ({
   gallery: one(galleries, { fields: [galleryImages.galleryId], references: [galleries.id] }),
 }));
 
+export const intakeRequestStatusEnum = pgEnum("intake_request_status", [
+  "submitted",
+  "accepted",
+  "declined",
+  "cancelled",
+]);
+
+export const intakeRequests = pgTable(
+  "intake_requests",
+  {
+    id:                  uuid("id").primaryKey().defaultRandom(),
+    requestRef:          text("request_ref").notNull().unique(),          // IR-2026-0001
+    requesterId:         uuid("requester_id").notNull().references(() => users.id),
+    warehouseLocation:   warehouseLocationEnum("warehouse_location").notNull(),
+    expectedDropOffDate: timestamp("expected_drop_off_date", { mode: "date" }),
+    notes:               text("notes"),
+    status:              intakeRequestStatusEnum("status").default("submitted").notNull(),
+    declineReason:       text("decline_reason"),
+    reviewedBy:          uuid("reviewed_by").references(() => users.id, { onDelete: "set null" }),
+    reviewedAt:          timestamp("reviewed_at", { mode: "date" }),
+    receiptId:           uuid("receipt_id").references(() => warehouseReceipts.id, { onDelete: "set null" }),
+    createdAt:           timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
+    updatedAt:           timestamp("updated_at", { mode: "date" }).defaultNow().notNull(),
+  },
+  (t) => ({
+    requesterIdx: index("ir_requester_idx").on(t.requesterId),
+    statusIdx:    index("ir_status_idx").on(t.status),
+  })
+);
+
+export const intakeRequestItems = pgTable(
+  "intake_request_items",
+  {
+    id:              uuid("id").primaryKey().defaultRandom(),
+    requestId:       uuid("request_id").notNull().references(() => intakeRequests.id, { onDelete: "cascade" }),
+    commodityId:     uuid("commodity_id").notNull().references(() => commodities.id),
+    rawQuantity:     decimal("raw_quantity", { precision: 12, scale: 3 }).notNull(),
+    rawUnit:         weightUnitEnum("raw_unit").notNull(),
+    avgSackWeightKg: decimal("avg_sack_weight_kg", { precision: 8, scale: 3 }),
+    estimatedMt:     decimal("estimated_mt", { precision: 12, scale: 6 }).notNull(),
+    notes:           text("notes"),
+  },
+  (t) => ({
+    requestIdx: index("iri_request_idx").on(t.requestId),
+  })
+);
+
+export const intakeRequestsRelations = relations(intakeRequests, ({ one, many }) => ({
+  requester: one(users, { fields: [intakeRequests.requesterId], references: [users.id] }),
+  receipt:   one(warehouseReceipts, { fields: [intakeRequests.receiptId], references: [warehouseReceipts.id] }),
+  items:     many(intakeRequestItems),
+}));
+
+export const intakeRequestItemsRelations = relations(intakeRequestItems, ({ one }) => ({
+  request:   one(intakeRequests, { fields: [intakeRequestItems.requestId], references: [intakeRequests.id] }),
+  commodity: one(commodities,    { fields: [intakeRequestItems.commodityId], references: [commodities.id] }),
+}));
+
 // ── Type exports ───────────────────────────────────────────────────────────
 export type User                  = typeof users.$inferSelect;
 export type NewUser               = typeof users.$inferInsert;
@@ -898,3 +956,5 @@ export type ShipmentStatusEvent   = typeof shipmentStatusEvents.$inferSelect;
 export type PasswordResetToken    = typeof passwordResetTokens.$inferSelect;
 export type Gallery               = typeof galleries.$inferSelect;
 export type GalleryImage          = typeof galleryImages.$inferSelect;
+export type IntakeRequest     = typeof intakeRequests.$inferSelect;
+export type IntakeRequestItem = typeof intakeRequestItems.$inferSelect;
