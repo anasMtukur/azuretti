@@ -9,43 +9,25 @@ const stats = [
 ];
 
 const slides = [
+  {
+    eyebrow: "EU-Compliant & Traceable",
+    title: "Connecting Nigerian Excellence to European Markets.",
+    subtitle: "",
+    image: "/images/slides/0.jpeg",
+  },
+  {
+    eyebrow: "Euro-Based Revenue",
+    title: "Your Gateway for Nigerian Exports to France and Europe",
+    subtitle: "",
+    image: "/images/slides/1.jpeg",
 
-{
-
-eyebrow: "EU-Compliant & Traceable",
-
-title: "Connecting Nigerian Excellence to European Markets.",
-
-subtitle: "",
-
-image: "/images/slide-5.jpg",
-
-},
-
-{
-
-eyebrow: "Euro-Based Revenue",
-
-title: "Your Gateway for Nigerian Exports to France and Europe",
-
-subtitle: "",
-
-image: "/images/slide-1.jpg",
-
-},
-
-{
-
-eyebrow: "France Trade House Hub",
-
-title: "Reach 500 Million Consumers",
-
-subtitle: "",
-
-image: "/images/slide-7.jpeg",
-
-}
-
+  },
+  {
+    eyebrow: "France Trade House Hub",
+    title: "Reach 500 Million Consumers",
+    subtitle: "",
+    image: "/images/slides/3.jpg",
+  }
 ];
 
 export function StatsSection() {

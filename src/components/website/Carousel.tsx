@@ -83,7 +83,7 @@ export function Carousel({ slides, autoPlayInterval = 6000 }: UniversalHeroCarou
             <img 
               src={slide.image} 
               alt="" 
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-top"
             />
           )}
           {/* Uniform light overlay tint */}
@@ -91,8 +91,8 @@ export function Carousel({ slides, autoPlayInterval = 6000 }: UniversalHeroCarou
         </div>
       ))}
 
-      {/* Persistent Content Mask Gradients */}
-      <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/50 to-transparent z-0" aria-hidden="true" />
+      {/* Persistent Content Mask Gradients
+      <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/50 to-transparent z-0" aria-hidden="true" /> */}
       
       {/* Dot Matrix styling overlay */}
       <div
